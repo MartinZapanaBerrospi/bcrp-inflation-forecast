@@ -1,17 +1,17 @@
 variable,valor_actual,promedio_historico,aporte_pp,etiqueta
-trigo_var_12m,35.27096,6.52127,0.60583,"Trigo, variación 12 m"
-mes_calendario,,,0.13753,Mes del año del pronóstico
-sae_3m_anualizada,1.00370,2.44384,0.10955,Sin alimentos y energía 3 m (anualizada)
-transables_12m,3.49743,2.91462,0.10798,Inflación transables 12 m
-inflacion_12m,5.25101,3.16838,0.10476,Inflación 12 meses
-inflacion_6m_anualizada,2.21236,3.06274,-0.10335,Inflación 6 meses (anualizada)
-no_transables_12m,6.01100,3.32512,-0.09963,Inflación no transables 12 m
-petroleo_var_12m,62.60152,10.02903,0.09689,"Petróleo WTI, variación 12 m"
-tasa_referencia,4.25000,3.84154,-0.09129,Tasa de referencia
-expectativa_12m,3.05417,2.78180,-0.08283,Expectativa de inflación (encuesta)
-mayorista_12m,6.32259,2.62690,-0.04605,Precios al por mayor 12 m
-estacional,4.13035,3.03062,-0.03307,Estacionalidad de los próximos meses
-tipo_cambio_var_12m,0.82933,0.39896,0.02371,"Tipo de cambio, variación 12 m"
-sae_12m,4.63595,2.45989,-0.01863,Inflación sin alimentos y energía 12 m
-tasa_var_12m_pp,0.00000,0.09744,-0.00451,Cambio de la tasa de referencia 12 m
-inflacion_3m_anualizada,3.01554,3.03829,-0.00187,Inflación 3 meses (anualizada)
+inflacion_3m_anualizada,7.05068,3.02673,0.34893,Inflación 3 meses (anualizada)
+transables_12m,4.35178,2.90507,0.24495,Inflación transables 12 m
+mes_calendario,,,0.20196,Mes del año del pronóstico
+inflacion_6m_anualizada,4.68636,3.05145,0.19534,Inflación 6 meses (anualizada)
+tasa_referencia,4.50000,3.84314,-0.15798,Tasa de referencia
+inflacion_12m,6.27143,3.16132,0.15659,Inflación 12 meses
+no_transables_12m,7.10074,3.31897,-0.11659,Inflación no transables 12 m
+expectativa_12m,3.11458,2.77937,-0.10709,Expectativa de inflación (encuesta)
+tipo_cambio_var_12m,2.02336,0.35526,0.08443,"Tipo de cambio, variación 12 m"
+mayorista_12m,7.20033,2.60077,-0.07843,Precios al por mayor 12 m
+petroleo_var_12m,46.45969,9.93420,0.06496,"Petróleo WTI, variación 12 m"
+estacional,4.27396,3.03504,0.05636,Estacionalidad de los próximos meses
+sae_3m_anualizada,2.05720,2.43672,0.02800,Sin alimentos y energía 3 m (anualizada)
+sae_12m,4.87282,2.45716,-0.02513,Inflación sin alimentos y energía 12 m
+trigo_var_12m,7.56790,6.52360,0.02262,"Trigo, variación 12 m"
+tasa_var_12m_pp,0.25000,0.09412,0.00920,Cambio de la tasa de referencia 12 m

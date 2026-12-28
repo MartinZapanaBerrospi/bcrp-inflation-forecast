@@ -56,22 +56,22 @@ Choque inflacionario (2022–2023),ridge,12,24,2.70857
 Choque inflacionario (2022–2023),sarima,3,24,0.87982
 Choque inflacionario (2022–2023),sarima,6,24,1.48327
 Choque inflacionario (2022–2023),sarima,12,24,2.07606
-Reciente (2024–2026),encuesta,12,22,1.32510
-Reciente (2024–2026),ensamble,3,31,0.57254
-Reciente (2024–2026),ensamble,6,28,0.94783
-Reciente (2024–2026),ensamble,12,22,1.12099
-Reciente (2024–2026),estacional,3,31,0.75805
-Reciente (2024–2026),estacional,6,28,1.34227
-Reciente (2024–2026),estacional,12,22,1.97557
-Reciente (2024–2026),gbm,3,31,0.73708
-Reciente (2024–2026),gbm,6,28,1.11589
-Reciente (2024–2026),gbm,12,22,1.20798
-Reciente (2024–2026),ingenuo,3,31,0.58741
-Reciente (2024–2026),ingenuo,6,28,0.93654
-Reciente (2024–2026),ingenuo,12,22,1.51576
-Reciente (2024–2026),ridge,3,31,0.63509
-Reciente (2024–2026),ridge,6,28,0.99455
-Reciente (2024–2026),ridge,12,22,2.41271
-Reciente (2024–2026),sarima,3,31,0.58162
-Reciente (2024–2026),sarima,6,28,1.08636
-Reciente (2024–2026),sarima,12,22,1.50927
+Reciente (2024–2026),encuesta,12,23,1.44614
+Reciente (2024–2026),ensamble,3,32,0.60219
+Reciente (2024–2026),ensamble,6,29,0.94251
+Reciente (2024–2026),ensamble,12,23,1.26639
+Reciente (2024–2026),estacional,3,32,0.77905
+Reciente (2024–2026),estacional,6,29,1.31840
+Reciente (2024–2026),estacional,12,23,1.97776
+Reciente (2024–2026),gbm,3,32,0.77554
+Reciente (2024–2026),gbm,6,29,1.14727
+Reciente (2024–2026),gbm,12,23,1.32431
+Reciente (2024–2026),ingenuo,3,32,0.62636
+Reciente (2024–2026),ingenuo,6,29,0.98584
+Reciente (2024–2026),ingenuo,12,23,1.66303
+Reciente (2024–2026),ridge,3,32,0.66155
+Reciente (2024–2026),ridge,6,29,0.96829
+Reciente (2024–2026),ridge,12,23,2.56004
+Reciente (2024–2026),sarima,3,32,0.61222
+Reciente (2024–2026),sarima,6,29,1.09559
+Reciente (2024–2026),sarima,12,23,1.57971
