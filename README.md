@@ -128,3 +128,9 @@ Datos: [BCRPData](https://estadisticas.bcrp.gob.pe/estadisticas/series/), inform
 Banco Central de Reserva del Perú. Rango meta:
 [BCRP, *Moneda* n.º 169](https://www.bcrp.gob.pe/docs/Publicaciones/Revista-Moneda/moneda-169/moneda-169-03.pdf).
 Código bajo licencia [MIT](LICENSE).
+
+## Autor
+
+**Martín Zapana Berrospi** — Estudiante de Ingeniería de Sistemas y Bachiller en Ciencias con mención en Matemática, Universidad Nacional de Ingeniería (UNI).
+
+[Portafolio](https://www.martinzapana.com) · [LinkedIn](https://www.linkedin.com/in/martin-eduardo-zapana-berrospi/) · [GitHub](https://github.com/MartinZapanaBerrospi)
