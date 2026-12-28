@@ -20,6 +20,40 @@ def test_quality_rules_pass_on_raw_data():
     assert report["cumple"].all(), report[~report["cumple"]]
 
 
+def _with_missing(panel, column, months):
+    out = panel.drop(columns=["meta_min", "meta_max"])
+    out.loc[months, column] = np.nan
+    return out
+
+
+def test_month_not_yet_published_in_every_series_is_trimmed(panel):
+    """Caso real de dic-2026: el IPC de noviembre salió antes que la encuesta de expectativas."""
+    last = panel.index[-1]
+    trimmed = dataset.trim_incomplete(_with_missing(panel, "expectativa_12m", [last]))
+    assert trimmed.index[-1] == last - 1
+    assert dataset.checks(trimmed)["cumple"].all()
+
+
+def test_month_with_only_the_policy_rate_is_trimmed(panel):
+    """La tasa de referencia del mes en curso se publica antes que todo lo demás."""
+    last = panel.index[-1]
+    others = panel.columns.difference(["tasa_referencia", "meta_min", "meta_max"])
+    assert dataset.trim_incomplete(_with_missing(panel, others, [last])).index[-1] == last - 1
+
+
+def test_gap_in_the_middle_still_fails_quality(panel):
+    gap = dataset.trim_incomplete(_with_missing(panel, "trigo", [pd.Period("2020-05", "M")]))
+    assert gap.index[-1] == panel.index[-1]
+    report = dataset.checks(gap).set_index("regla")
+    assert not report.loc["Q2", "cumple"]
+
+
+def test_series_delayed_too_long_raises(panel):
+    last = panel.index[-1]
+    with pytest.raises(ValueError, match="expectativa_12m"):
+        dataset.trim_incomplete(_with_missing(panel, "expectativa_12m", [last - 1, last]))
+
+
 @pytest.mark.parametrize("h", [1, 6, 11, 12])
 def test_known_plus_future_rebuilds_12m_inflation(panel, h):
     """El pronóstico perfecto de los meses futuros, más el efecto base, da la inflación real."""

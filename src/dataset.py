@@ -37,7 +37,20 @@ def build_panel() -> pd.DataFrame:
     full = pd.period_range(panel.index.min(), panel.index.max(), freq="M")
     panel = panel.reindex(full)
     panel.index.name = "periodo"
-    return panel
+    return trim_incomplete(panel)
+
+
+def trim_incomplete(panel: pd.DataFrame) -> pd.DataFrame:
+    """Corta los meses finales que todavía no están publicados en todas las series.
+
+    Solo recorta el final: un vacío intermedio se queda en el panel y lo detecta la regla Q2.
+    """
+    last = panel.dropna().index[-1]
+    lag = (panel[config.TARGET].last_valid_index() - last).n
+    if lag > config.MAX_LAG:
+        late = panel.columns[panel.loc[last + 1:].isna().any()].tolist()
+        raise ValueError(f"Series con más de {config.MAX_LAG} mes de atraso frente al IPC desde {last}: {late}")
+    return panel.loc[:last]
 
 
 def target_range(period: pd.Period) -> tuple[float, float]:
