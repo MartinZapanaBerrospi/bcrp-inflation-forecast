@@ -52,6 +52,7 @@ flowchart LR
 - **Cualquier falla detiene la publicación.** Una regla de calidad incumplida o una prueba que
   falla cortan el flujo antes del commit, y la app sigue mostrando el último pronóstico válido.
 - **La app se actualiza sola.** Streamlit Community Cloud redespliega al detectar el commit en
-  `main`.
+  `main`. La caché de la app depende de la fecha de cada archivo, así que lee los datos nuevos
+  aunque el proceso no se reinicie.
 - **El README no se reescribe.** Sus cifras están fechadas al corte de agosto de 2026; la app
   muestra siempre el último dato.

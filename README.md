@@ -71,7 +71,7 @@ abajo la apreciación del sol.
 | 5. Evaluación | Backtest de 164 orígenes × 12 horizontes, Diebold-Mariano, intervalos conformales | [05_evaluacion.md](docs/05_evaluacion.md) |
 | 6. App | Streamlit con textos que se arman con los datos | [06_app.md](docs/06_app.md) |
 | 7. Hallazgos | Arriba | este README |
-| 8. Automatización | 27 pruebas en CI y actualización mensual automática de datos, modelos y app | [08_automatizacion.md](docs/08_automatizacion.md) |
+| 8. Automatización | 28 pruebas en CI y actualización mensual automática de datos, modelos y app | [08_automatizacion.md](docs/08_automatizacion.md) |
 
 **Qué garantiza que el backtest sea honesto.**
 - Cada pronóstico usa solo datos hasta su mes de origen. La prueba `test_no_look_ahead` altera todos
