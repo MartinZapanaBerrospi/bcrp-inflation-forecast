@@ -43,33 +43,40 @@ def _periods(df: pd.DataFrame, *cols: str) -> pd.DataFrame:
     return df
 
 
-@st.cache_data
+@st.cache_data(max_entries=20)
+def _read(path: str, modified: int) -> pd.DataFrame | dict:
+    """`modified` forma parte de la clave de la caché: si el archivo cambia, se vuelve a leer."""
+    if path.endswith(".json"):
+        return json.loads(Path(path).read_text(encoding="utf-8"))
+    return pd.read_csv(path)
+
+
+def load(path: Path) -> pd.DataFrame | dict:
+    """Lee con caché. La actualización mensual cambia los archivos sin reiniciar la app."""
+    return _read(str(path), path.stat().st_mtime_ns)
+
+
 def panel() -> pd.DataFrame:
-    df = pd.read_csv(PROCESSED / "panel.csv")
+    df = load(PROCESSED / "panel.csv")
     df["fecha"] = pd.PeriodIndex(df["periodo"], freq="M").to_timestamp(how="end").normalize()
     return df
 
 
-@st.cache_data
 def forecast() -> pd.DataFrame:
-    return _periods(pd.read_csv(PROCESSED / "pronostico.csv"), "objetivo")
+    return _periods(load(PROCESSED / "pronostico.csv"), "objetivo")
 
 
-@st.cache_data
 def summary() -> dict:
-    return json.loads((PROCESSED / "resumen.json").read_text(encoding="utf-8"))
+    return load(PROCESSED / "resumen.json")
 
 
-@st.cache_data
 def contributions() -> pd.DataFrame:
-    return pd.read_csv(PROCESSED / "contribuciones.csv")
+    return load(PROCESSED / "contribuciones.csv")
 
 
-@st.cache_data
 def backtest(name: str) -> pd.DataFrame:
-    return pd.read_csv(BACKTEST / f"{name}.csv")
+    return load(BACKTEST / f"{name}.csv")
 
 
-@st.cache_data
 def quality() -> pd.DataFrame:
-    return pd.read_csv(ROOT / "reports" / "calidad_datos.csv")
+    return load(ROOT / "reports" / "calidad_datos.csv")

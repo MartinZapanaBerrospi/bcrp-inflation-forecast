@@ -1,11 +1,13 @@
 """Pruebas de los resultados que lee la app y de la propia app."""
 
 import json
+import os
 
 import pandas as pd
 import pytest
 from streamlit.testing.v1 import AppTest
 
+from app import data
 from src import config
 
 PAGES = ["inflacion_hoy", "pronostico", "validacion", "que_lo_mueve", "como_se_hizo"]
@@ -47,6 +49,16 @@ def test_conformal_intervals_only_use_past_errors():
 def test_summary_points_to_a_real_model():
     s = json.loads((config.PROCESSED / "resumen.json").read_text(encoding="utf-8"))
     assert s["mejor_modelo"] in {"sarima", "ridge", "gbm", "ensamble"}
+
+
+def test_app_reads_new_data_without_restarting(tmp_path, monkeypatch):
+    """La app queda encendida todo el mes: al cambiar el archivo no puede seguir mostrando lo anterior."""
+    monkeypatch.setattr(data, "PROCESSED", tmp_path)
+    file = tmp_path / "resumen.json"
+    for month, modified in (("2026-10", 1_000), ("2026-11", 2_000)):
+        file.write_text(json.dumps({"ultimo_mes": month}), encoding="utf-8")
+        os.utime(file, (modified, modified))
+        assert data.summary()["ultimo_mes"] == month
 
 
 def _render(root: str, page: str):
