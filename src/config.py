@@ -31,6 +31,10 @@ SERIES = {
     "PN01661XM": ("trigo", "Trigo EE. UU., promedio del periodo (US$ por tonelada)"),
 }
 
+# No todas las series se publican el mismo día: la encuesta de expectativas puede salir después del
+# IPC. Se acepta esperar un mes; con más atraso, la serie puede estar descontinuada y hay que revisarla.
+MAX_LAG = 1
+
 TARGET = "inflacion_12m"
 HORIZON = 12  # meses hacia adelante
 

@@ -1,11 +1,12 @@
 name: Actualizar datos y pronóstico
 
-# El BCRP publica el IPC de Lima en los primeros días de cada mes. El día 10 ya está disponible:
-# se descargan las series, se vuelve a correr el backtest y se publica el pronóstico nuevo.
+# El BCRP publica el IPC de Lima en los primeros días de cada mes, pero otras series (la encuesta de
+# expectativas) pueden salir después. Se intenta el día 10 y se reintenta hasta el 25: solo se vuelve a
+# correr el backtest y se publica cuando hay un mes nuevo completo en las 13 series.
 # Streamlit Community Cloud redespliega la app al detectar el commit.
 on:
   schedule:
-    - cron: "0 14 10 * *"
+    - cron: "0 14 10,13,16,20,25 * *"
   workflow_dispatch:
 
 permissions:

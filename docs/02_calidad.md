@@ -6,7 +6,8 @@
 python -m src.dataset   # construye data/processed/panel.csv y escribe reports/calidad_datos.csv
 ```
 
-Si una regla no se cumple, el pipeline se detiene antes de escribir el panel.
+Si una regla no se cumple, el pipeline se detiene antes de escribir el panel. Los meses finales que
+aún no están publicados en todas las series se dejan fuera del panel antes de aplicar las reglas.
 
 ## Reglas
 

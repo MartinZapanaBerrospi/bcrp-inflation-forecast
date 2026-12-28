@@ -12,6 +12,7 @@ En cada push y pull request:
 | Prueba | Qué protege |
 |---|---|
 | `test_quality_rules_pass_on_raw_data` | Los datos crudos cumplen las 8 reglas |
+| `test_month_*_is_trimmed`, `test_gap_*`, `test_series_delayed_*` | Se espera a las series atrasadas, sin ocultar vacíos ni series descontinuadas |
 | `test_known_plus_future_rebuilds_12m_inflation` | La identidad del efecto base, en 4 horizontes |
 | `test_no_look_ahead` | Que ningún modelo use datos posteriores al origen (ingenuo, estacional, Ridge, SARIMA) |
 | `test_forecasts_are_reasonable` | Pronósticos finitos y en un rango plausible |
@@ -22,7 +23,7 @@ En cada push y pull request:
 
 ## Actualización mensual — [`actualizar.yml`](../.github/workflows/actualizar.yml)
 
-El día 10 de cada mes, o a pedido desde la pestaña *Actions*:
+Los días 10, 13, 16, 20 y 25 de cada mes, o a pedido desde la pestaña *Actions*:
 
 ```mermaid
 flowchart LR
@@ -37,6 +38,10 @@ flowchart LR
 
 - **Sin mes nuevo no se reentrena.** El flujo compara el último mes descargado con el último mes
   publicado (`data/processed/resumen.json`). Si son iguales, termina sin commit.
+- **Un mes cuenta cuando está en las 13 series.** El 11 de diciembre de 2026 el flujo falló porque
+  el IPC de noviembre ya estaba publicado y la encuesta de expectativas no. Ahora los meses finales
+  incompletos se dejan fuera del panel y el flujo reintenta en la siguiente fecha. Un vacío
+  intermedio, o más de un mes de atraso frente al IPC, sigue deteniendo el flujo.
 - **Mismo archivo en Windows y en Linux.** El pipeline escribe todo con finales de línea LF y
   `.gitattributes` normaliza el repositorio. En la primera ejecución de prueba, la detección
   comparaba archivos y un cambio de CRLF a LF se tomó como dato nuevo: por eso ahora se comparan

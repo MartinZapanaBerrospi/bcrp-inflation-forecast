@@ -1,19 +1,19 @@
 {
-  "ultimo_mes": "2026-10",
-  "inflacion_actual": 5.251005,
-  "sae_actual": 4.635952,
-  "expectativa_actual": 3.054167,
-  "tasa_referencia": 4.25,
+  "ultimo_mes": "2026-11",
+  "inflacion_actual": 6.271433,
+  "sae_actual": 4.872823,
+  "expectativa_actual": 3.114583,
+  "tasa_referencia": 4.5,
   "mejor_modelo": "sarima",
   "mae_promedio": {
-    "sarima": 0.899319633518383,
-    "ensamble": 0.926997000666591,
-    "gbm": 1.0714616587485175,
-    "ridge": 1.1211397155521248
+    "sarima": 0.9045049736818443,
+    "ensamble": 0.9344141575796178,
+    "gbm": 1.079708453196574,
+    "ridge": 1.129732909968267
   },
   "retorno_al_rango": null,
-  "pronostico_12m": 3.710639,
-  "prob_en_rango_12m": 0.35714285714285715,
-  "ridge_base_12m": 3.1438761686101477,
+  "pronostico_12m": 4.136982,
+  "prob_en_rango_12m": 0.1935483870967742,
+  "ridge_base_12m": 3.155400700963579,
   "ridge_alpha_12m": 28.072162039411786
 }
